@@ -288,6 +288,15 @@ public class ReflectionManager : MonoBehaviour
             {
                 selectedQuestion = questionBank.GetControlQuestion(index);
             }
+            // PBI 8/9 (Soni): the first question of every later cycle (the 4th, 7th, ...) follows up on
+            // the answers from the cycle that just finished.
+            if (selectedQuestion == null && startingNewCycle && index == 0)
+            {
+                ResponseBranch branch = ResponseBranching.Build(currentCycle, questionBank.GetQuestionById);
+                selectedQuestion = questionBank.GetPersonalizedQuestion(excludedQuestionIds, branch);
+                if (selectedQuestion != null)
+                    Debug.Log($"Personalized question {selectedQuestion.questionId} from topics: {string.Join(", ", branch.RankedTopics())}");
+            }
             //Otherwise, or if there are no control questions, pick a random unseen question
             if (selectedQuestion == null)
             {

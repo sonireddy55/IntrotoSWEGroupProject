@@ -115,6 +115,13 @@ public class QuestionBankLogic : MonoBehaviour
         return controlQuestions[index];
     }
 
+    // PBI 9 (Soni): the personalized follow-up question. Null if nothing matches the branch.
+    public QuestionDefinition GetPersonalizedQuestion(List<string> usedQuestionIds, ResponseBranch branch)
+    {
+        LoadQuestions();
+        return PersonalizedQuestionPicker.Pick(questions, usedQuestionIds, branch, count => UnityEngine.Random.Range(0, count));
+    }
+
     public QuestionDefinition GetRandomQuestion(List<string> usedQuestionIds, bool opening = false, string topic = null)
     {
         LoadQuestions();
