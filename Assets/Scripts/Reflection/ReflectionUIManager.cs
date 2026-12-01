@@ -18,8 +18,13 @@ public class ReflectionUIManager : MonoBehaviour
     public PlayerController playerController;
 
     public event Action<string> ResponseSubmitted;
+    // PBI 10: raised when the player asks to save what they have typed so far.
+    public event Action<string> DraftSaveRequested;
 
     private bool isOpen;
+
+    // True while the reflection panel is showing (used by tests).
+    public bool IsOpen => isOpen;
     private bool isBusy;// set to true when the game is saving/loading something
     private float previousTimeScale;//restores the previous game speed
   
@@ -82,17 +87,39 @@ public class ReflectionUIManager : MonoBehaviour
         if (!isOpen || isBusy)
             return;
 
-        string response = reflectionInputField.text.Trim();
-
-        if (string.IsNullOrEmpty(response))
+        // PBI 6 (Soni): validate the answer before it goes to ReflectionManager.
+        // Trims spaces, rejects empty / punctuation-only / over-500-character answers.
+        if (!ResponseValidator.Validate(reflectionInputField.text, out string response, out string error))
         {
-            ShowError("Please enter a response before continuing.");//changed to showerror to show the player the eror msg
+            ShowError(error);
             return;
         }
 
         ResponseSubmitted?.Invoke(response);
 
         //main change from amber's file- ReflectionUImanager does not handle restoring gameplay or resuming the game, reflection manager decides that
+    }
+
+    // PBI 10 (Soni): manual save. Connect a Save Draft button's On Click to this method.
+    // F5 also works while the panel is open.
+    public void SaveDraft()
+    {
+        if (!isOpen || isBusy)
+            return;
+
+        DraftSaveRequested?.Invoke(reflectionInputField.text);
+    }
+
+    public void ShowNotice(string message)
+    {
+        if (statusText != null)
+            statusText.text = message;
+    }
+
+    private void Update()
+    {
+        if (isOpen && Input.GetKeyDown(KeyCode.F5))
+            SaveDraft();
     }
 
     public void SetBusy(bool busy)

@@ -68,6 +68,7 @@ public class ReflectionManager : MonoBehaviour
 
         // Listen for text submitted through the UI.
         reflectionUI.ResponseSubmitted += SubmitResponse;
+        reflectionUI.DraftSaveRequested += SaveDraft;
     }
 
     private void Start()
@@ -78,7 +79,10 @@ public class ReflectionManager : MonoBehaviour
     private void OnDestroy()
     {
         if (reflectionUI != null)
+        {
             reflectionUI.ResponseSubmitted -= SubmitResponse;
+            reflectionUI.DraftSaveRequested -= SaveDraft;
+        }
     }
 
     // Loads saved cycle progress and restores an unfinished screen.
@@ -535,6 +539,42 @@ public class ReflectionManager : MonoBehaviour
             playerProgress = updatedProgress;
             cycleId = updated.cycleId;
         
+    }
+
+    // PBI 10 (Soni): manual save. Saves the answer the player has typed but not submitted yet,
+    // so it comes back after quitting and reloading (LoadCycleAsync shows the saved answerText).
+    public async void SaveDraft(string draftText)
+    {
+        if (isBusy || !isActivityOpen || currentCycle == null)
+            return;
+
+        if (!ReflectionDraft.TryApply(currentCycle, draftText, out CheckpointCycleVars updated, out string problem))
+        {
+            reflectionUI.ShowNotice(problem);
+            return;
+        }
+
+        isBusy = true;
+        reflectionUI.SetBusy(true);
+        string message;
+
+        try
+        {
+            await SaveCycleAsync(updated);
+            message = "Draft saved.";
+        }
+        catch (Exception ex)
+        {
+            Debug.LogException(ex);
+            message = "Could not save your draft. Try again.";
+        }
+        finally
+        {
+            isBusy = false;
+            reflectionUI.SetBusy(false);
+        }
+
+        reflectionUI.ShowNotice(message);
     }
 
     private void Update()
