@@ -514,6 +514,7 @@ public class ReflectionManager : MonoBehaviour
         cycle.quoteId = feedback.quoteId;
         cycle.quoteText = feedback.quoteText;
         cycle.quoteAttribution = feedback.quotefrom;
+        cycle.emotion = feedback.emotion ?? new ReflectionEmotionResult();//filled only by the fallback
         cycle.stage = ReflectionStage.AwaitingPlayerReflection;
     }
 

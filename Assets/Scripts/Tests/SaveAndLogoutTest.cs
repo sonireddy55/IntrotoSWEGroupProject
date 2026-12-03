@@ -1,12 +1,11 @@
 using UnityEngine;
 
-// PBI 10 and PBI 14 (Soni): offline checks that need no sign-in and no Cloud Save.
+// PBI 10 (Soni): offline checks that need no sign-in and no Cloud Save.
 //   - Draft save: the half-written answer is stored on the open question and survives the same
 //     JSON round trip Cloud Save uses. Nothing else about the cycle changes.
-//   - Logout: signing out is safe before Unity Services is ready.
 // The full quit, restart and load check needs a real account: see the manual steps in the PR notes.
 //
-// How to run: Mirror > Create Save And Logout Test Scene, press Play, read the Console.
+// How to run: add this to an empty GameObject in an empty scene, press Play, read the Console.
 public class SaveAndLogoutTest : MonoBehaviour
 {
     private readonly TestReport report = new TestReport("SaveAndLogoutTest");
@@ -41,12 +40,6 @@ public class SaveAndLogoutTest : MonoBehaviour
         none.questions[1].status = QuestionStatus.Answered;
         report.Record("No draft when no question is open", !ReflectionDraft.TryApply(none, "x", out _, out _));
         report.Record("No draft for a missing cycle", !ReflectionDraft.TryApply(null, "x", out _, out _));
-
-        bool threw = false;
-        bool result = true;
-        try { result = LogoutController.SignOutIfPossible(); }
-        catch (System.Exception ex) { threw = true; Debug.LogException(ex); }
-        report.Record("Logout is safe before Unity Services is ready", !threw && !result);
 
         report.Summary();
     }

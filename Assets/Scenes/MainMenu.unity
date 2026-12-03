@@ -749,6 +749,7 @@ GameObject:
   - component: {fileID: 442156664}
   - component: {fileID: 442156663}
   - component: {fileID: 442156665}
+  - component: {fileID: 442156666}
   m_Layer: 0
   m_Name: SceneManager
   m_TagString: Untagged
@@ -798,6 +799,18 @@ MonoBehaviour:
   gameSceneName: CharacterSelection
   reflectionHistorySceneName: 
   accountSceneName: 
+--- !u!114 &442156666
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 442156662}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ba9c35e72d202c6448efe51d1537f2ea, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LogoutController
 --- !u!1 &470850802
 GameObject:
   m_ObjectHideFlags: 0
@@ -1627,8 +1640,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: New Game
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: bd4d3f49b798c464f8666b129ae5e0d4, type: 2}
+  m_sharedMaterial: {fileID: -1135110551555183219, guid: bd4d3f49b798c464f8666b129ae5e0d4, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1788,9 +1801,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 442156663}
-        m_TargetAssemblyTypeName: SceneNavigation, Assembly-CSharp
-        m_MethodName: GoToLogin
+      - m_Target: {fileID: 442156666}
+        m_TargetAssemblyTypeName: LogoutController, Assembly-CSharp
+        m_MethodName: Logout
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
